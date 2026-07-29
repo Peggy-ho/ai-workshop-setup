@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>STUDIO A 課前環境建置</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF;
+  --bg2:#F6F8FC;
+  --card-a:#EEF3FC;
+  --card-b:#F2F0FB;
+  --line:#DFE6F0;
+  --ink:#35496B;
+  --txt:#4A5B7C;
+  --dim:#8A97AD;
+  --pill-bg:#DDE8F7;
+  --pill-tx:#4A6BA5;
+  --blue:#5B7DB1;
+  --term:#2E3A50;
+  --term-line:#46536B;
+  --green:#4C9E6A;
+  --green-soft:#E7F3EB;
+  --amber:#B8862F;
+  --amber-soft:#FBF3E1;
+  --red:#C05A4E;
+  --red-soft:#FAECEA;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --sans:"Noto Sans TC",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--txt);line-height:1.85;-webkit-font-smoothing:antialiased}
+.wrap{max-width:800px;margin:0 auto;padding:0 22px}
+a{color:var(--blue)}
+
+/* ---------- hero ---------- */
+.hero{padding:64px 0 44px}
+.brandline{
+  font-size:13px;letter-spacing:.42em;color:var(--pill-tx);
+  font-weight:500;margin-bottom:26px;
+}
+h1{
+  font-size:clamp(32px,6.4vw,50px);font-weight:900;color:var(--ink);
+  line-height:1.3;letter-spacing:.02em;
+}
+.meta{margin-top:16px;font-size:15px;color:var(--dim)}
+.meta b{color:var(--txt);font-weight:700}
+.warnline{
+  margin-top:30px;padding:16px 20px;border-radius:14px;
+  background:var(--amber-soft);font-size:15px;
+}
+.warnline b{color:var(--amber);font-weight:700}
+
+/* ---------- steps ---------- */
+.step{padding:50px 0}
+.step + .step{border-top:1px solid var(--line)}
+.pill{
+  display:inline-block;font-size:13px;font-weight:700;letter-spacing:.26em;
+  color:var(--pill-tx);background:var(--pill-bg);
+  padding:5px 18px;border-radius:999px;margin-bottom:16px;
+}
+.pill.wait{background:var(--amber-soft);color:var(--amber)}
+h2{font-size:clamp(21px,3.8vw,28px);font-weight:900;color:var(--ink);line-height:1.45;letter-spacing:.01em}
+.lede{margin-top:10px;color:var(--dim);font-size:15.5px}
+
+.softcard{
+  margin-top:24px;border-radius:16px;padding:22px 24px;
+  background:linear-gradient(135deg,var(--card-a),var(--card-b));
+}
+.softcard p.cap{font-size:13px;letter-spacing:.14em;color:var(--pill-tx);font-weight:700;margin-bottom:10px}
+.softcard ol{margin-left:20px;font-size:15.5px}
+.softcard ol li{margin-bottom:7px}
+.softcard ol li:last-child{margin-bottom:0}
+
+kbd{
+  font-family:var(--mono);font-size:13px;color:var(--ink);
+  background:var(--bg2);border:1px solid var(--line);border-bottom-width:2px;
+  padding:2px 8px;border-radius:6px;white-space:nowrap;
+}
+
+/* ---------- file cards ---------- */
+.files{display:grid;grid-template-columns:1fr;gap:14px;margin-top:24px}
+@media(min-width:640px){.files{grid-template-columns:repeat(3,1fr)}}
+.file{
+  border-radius:16px;padding:20px;display:flex;flex-direction:column;
+  background:linear-gradient(150deg,var(--card-a),var(--card-b));
+  transition:transform .15s;
+}
+.file:hover{transform:translateY(-2px)}
+.ftitle{font-weight:900;font-size:17px;color:var(--ink)}
+.fkind{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--pill-tx);text-transform:uppercase;margin-top:4px}
+.fdesc{font-size:13.5px;color:var(--txt);margin-top:8px;flex:1}
+.fsize{font-family:var(--mono);font-size:12px;color:var(--dim);margin-top:10px}
+.fbtn{
+  margin-top:14px;display:block;text-align:center;
+  font-size:14.5px;font-weight:700;
+  padding:11px;border-radius:10px;text-decoration:none;
+  background:var(--ink);color:#fff;transition:background .15s;
+}
+.fbtn:hover{background:var(--blue)}
+.fbtn:focus-visible{outline:3px solid var(--pill-bg);outline-offset:2px}
+
+.note{margin-top:20px;padding:15px 20px;border-radius:14px;background:var(--bg2);font-size:14.5px;color:var(--txt)}
+.note b{color:var(--ink);font-weight:700}
+
+/* ---------- terminal command block(嵌在亮色頁面裡的深色小終端機)---------- */
+.term{
+  margin-top:16px;border-radius:14px;overflow:hidden;
+  background:var(--term);
+  box-shadow:0 4px 14px rgba(53,73,107,.10);
+}
+.term .tbar{
+  display:flex;align-items:center;gap:12px;
+  padding:9px 14px;border-bottom:1px solid var(--term-line);
+}
+.dots{display:flex;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%}
+.dot.r{background:#FF5F57}.dot.y{background:#FEBC2E}.dot.g{background:#28C840}
+.term .tname{font-family:var(--mono);font-size:11.5px;color:#9AA6BC}
+.term .row{display:flex}
+.term code{
+  flex:1;font-family:var(--mono);font-size:14px;color:#EAEFF7;
+  padding:14px 16px;overflow-x:auto;white-space:nowrap;
+  display:flex;align-items:center;gap:10px;
+}
+.term code::before{content:"$";color:#6FCF8E;font-weight:700}
+.copy{
+  flex-shrink:0;font-family:var(--mono);font-size:12.5px;font-weight:500;
+  padding:0 18px;border:none;border-left:1px solid var(--term-line);
+  background:transparent;color:#9AA6BC;cursor:pointer;transition:all .15s;
+}
+.copy:hover{background:rgba(255,255,255,.08);color:#fff}
+.copy:focus-visible{outline:2px solid var(--pill-bg);outline-offset:-2px}
+.copy.done{background:var(--green);color:#fff}
+
+/* ---------- custom text block ---------- */
+.textblock{margin-top:20px;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.tbbar{display:flex;justify-content:space-between;align-items:center;padding:11px 18px;background:var(--bg2);border-bottom:1px solid var(--line)}
+.tblabel{font-size:12.5px;letter-spacing:.14em;font-weight:700;color:var(--pill-tx)}
+.tbcopy{
+  font-size:13.5px;font-weight:700;padding:8px 18px;border-radius:999px;
+  border:none;background:var(--ink);color:#fff;cursor:pointer;transition:background .15s;
+}
+.tbcopy:hover{background:var(--blue)}
+.tbcopy:focus-visible{outline:3px solid var(--pill-bg);outline-offset:2px}
+.tbcopy.done{background:var(--green)}
+.textblock pre{padding:20px;font-family:var(--sans);font-size:15.5px;line-height:1.9;white-space:pre-wrap;word-break:break-word;color:var(--txt);background:var(--bg)}
+
+/* ---------- branch buttons ---------- */
+.askline{margin-top:26px;font-size:16px;color:var(--txt)}
+.askline b{color:var(--ink);font-weight:900}
+.branch{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+@media(min-width:560px){.branch{grid-template-columns:1fr 1fr}}
+.bbtn{
+  font-family:var(--sans);font-size:16px;font-weight:900;color:var(--ink);
+  padding:20px;border-radius:16px;text-align:left;line-height:1.5;cursor:pointer;
+  background:linear-gradient(150deg,var(--card-a),var(--card-b));
+  border:2px solid transparent;transition:all .15s;
+}
+.bbtn .tap{
+  display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.08em;
+  color:var(--pill-tx);background:var(--pill-bg);
+  padding:2px 10px;border-radius:999px;margin-bottom:8px;
+}
+.bbtn[aria-pressed="true"] .tap{background:var(--blue);color:#fff}
+.bbtn small{display:block;font-family:var(--mono);font-size:12px;color:var(--dim);font-weight:400;margin-top:5px}
+.bbtn:hover{border-color:var(--pill-bg)}
+.bbtn:focus-visible{outline:3px solid var(--pill-bg);outline-offset:2px}
+.bbtn[aria-pressed="true"]{border-color:var(--blue);background:var(--bg)}
+
+.verdict{margin-top:18px;padding:17px 20px;border-radius:14px;font-size:15.5px}
+.verdict[hidden]{display:none}
+.verdict.ok{background:var(--green-soft)}
+.verdict.ok strong{color:var(--green);font-weight:900}
+.verdict.no{background:var(--red-soft)}
+.verdict.no strong{color:var(--red);font-weight:900}
+
+/* ---------- selector ---------- */
+.gitstep[hidden]{display:none}
+.picker{margin-top:24px}
+label.pick{display:block;font-size:13px;letter-spacing:.14em;font-weight:700;color:var(--pill-tx);margin-bottom:10px}
+select{
+  width:100%;font-family:var(--sans);font-size:17px;color:var(--ink);
+  padding:16px 46px 16px 18px;border-radius:14px;
+  border:1.5px solid var(--line);background:var(--bg);
+  appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'><path d='M1 1l6 6 6-6' stroke='%235B7DB1' stroke-width='2' fill='none' stroke-linecap='round'/></svg>");
+  background-repeat:no-repeat;background-position:right 18px center;
+}
+select:hover{border-color:var(--blue)}
+select:focus-visible{outline:3px solid var(--pill-bg);outline-offset:2px}
+#osInput{
+  width:100%;font-family:var(--mono);font-size:17px;color:var(--ink);
+  padding:16px 18px;border-radius:14px;
+  border:1.5px solid var(--line);background:var(--bg);
+}
+#osInput:hover{border-color:var(--blue)}
+#osInput:focus-visible{outline:3px solid var(--pill-bg);outline-offset:2px}
+.result{margin-top:20px}
+.result[hidden]{display:none}
+.dcard{
+  border-radius:16px;padding:24px;
+  background:linear-gradient(150deg,var(--card-a),var(--card-b));
+}
+.fname{font-family:var(--mono);font-size:14.5px;word-break:break-all;line-height:1.6;color:var(--ink);font-weight:500}
+.fsz{margin-top:6px;font-family:var(--mono);font-size:12.5px;color:var(--dim)}
+.btn{
+  display:block;text-align:center;width:100%;margin-top:18px;
+  font-size:16px;font-weight:700;
+  padding:15px 20px;border-radius:12px;text-decoration:none;
+  background:var(--ink);color:#fff;transition:background .15s;
+}
+.btn:hover{background:var(--blue)}
+.btn:focus-visible{outline:3px solid var(--pill-bg);outline-offset:2px}
+.nomatch{padding:19px 22px;border-radius:14px;background:var(--red-soft);font-size:15.5px}
+.nomatch strong{color:var(--red);font-weight:900}
+
+/* ---------- task list ---------- */
+.tasks{margin-top:22px;list-style:none}
+.tasks li{padding:16px 0;border-top:1px solid var(--line);font-size:15.5px}
+.tasks li:first-child{border-top:none;padding-top:0}
+.tasks b{display:block;margin-bottom:3px;font-weight:900;color:var(--ink)}
+.tasks small{color:var(--dim);font-size:14px;display:block;margin-top:4px}
+.inl{display:inline;font-weight:900;color:var(--ink)}
+
+.fin{
+  margin-top:26px;padding:16px 20px;border-radius:14px;
+  background:var(--green-soft);color:var(--green);
+  font-size:15.5px;font-weight:900;
+}
+
+/* ---------- pause section ---------- */
+.pause{background:linear-gradient(135deg,var(--card-a),var(--card-b))}
+.pause .step{border-top:none}
+.pausebox{margin-top:18px;font-size:14.5px;color:var(--txt);display:flex;align-items:center;gap:12px}
+.spin{display:inline-block;width:15px;height:15px;border:2.5px solid var(--pill-bg);border-top-color:var(--blue);border-radius:50%;animation:rot 1s linear infinite;flex-shrink:0}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="brandline" id="brandline"></p>
+    <h1 id="courseTitle"></h1>
+    <p class="meta" id="courseMeta"></p>
+    <div class="warnline"><b>照順序做,不要跳步驟。</b>下載中的東西不用盯著看,按下去就往下一步走。</div>
+  </div>
+</header>
+
+<main>
+
+<section class="step">
+  <div class="wrap">
+    <span class="pill">STEP 01</span>
+    <h2>下載三個檔案</h2>
+    <p class="lede">三個一起按,讓它們同時下載。</p>
+    <div class="files" id="fileGrid"></div>
+    <div class="note" id="totalNote"></div>
+  </div>
+</section>
+
+<section class="step">
+  <div class="wrap">
+    <span class="pill">STEP 02</span>
+    <h2>安裝 VS Code</h2>
+    <ul class="tasks">
+      <li><b>解開安裝檔</b>雙擊 <kbd>VSCode-darwin-universal-2.dmg</kbd>,把 <span class="inl">Visual Studio Code</span> 拖進「應用程式」資料夾。</li>
+      <li><b>打開它</b>從「應用程式」開啟 VS Code,確認可以正常啟動。<small>若跳出「無法確認開發者」:系統設定 → 隱私權與安全性 → 仍要打開。</small></li>
+    </ul>
+  </div>
+</section>
+
+<section class="step">
+  <div class="wrap">
+    <span class="pill">STEP 03</span>
+    <h2>檢查你的 Mac 有沒有 Git</h2>
+    <p class="lede">在 VS Code 裡按 <kbd>Cmd + J</kbd> 叫出終端機,貼上這行、按 Enter。長得跟下面這個小黑窗一樣,不用怕它。</p>
+    <div class="term">
+      <div class="tbar">
+        <span class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></span>
+        <span class="tname">終端機</span>
+      </div>
+      <div class="row">
+        <code>git --version</code>
+        <button class="copy" type="button" data-copy="git --version">複製</button>
+      </div>
+    </div>
+    <p class="askline">執行之後,終端機出現什麼?<b>點下面其中一個回答:</b></p>
+    <div class="branch">
+      <button class="bbtn" type="button" id="hasGit" aria-pressed="false"><span class="tap">👆 點我</span>有跑出版本號<small>git version 2.39.5</small></button>
+      <button class="bbtn" type="button" id="noGit" aria-pressed="false"><span class="tap">👆 點我</span>沒有 / 跳出對話框<small>command not found ...</small></button>
+    </div>
+    <div class="verdict ok" id="vOk" hidden><strong>通過!</strong>跳過 STEP 04,直接到 STEP 05 訂閱 Claude。STEP 07 的安裝也不用做,只要跑驗證。</div>
+    <div class="verdict no" id="vNo" hidden><strong>要做 STEP 04。</strong>如果畫面跳出「安裝命令列工具」對話框,先按取消,我們用下載好的檔案裝比較快。</div>
+  </div>
+</section>
+
+<section class="step gitstep" id="gitStep" hidden>
+  <div class="wrap">
+    <span class="pill">STEP 04</span>
+    <h2>查系統版本,下載 Git 安裝檔</h2>
+    <p class="lede">Git 是綁 macOS 版本的,版本不夠新裝不起來。</p>
+    <div class="softcard">
+      <p class="cap">怎麼查</p>
+      <ol>
+        <li>點畫面左上角的蘋果圖示</li>
+        <li>選「關於這台 Mac」</li>
+        <li>看「macOS」那一行的版本號</li>
+      </ol>
+    </div>
+    <div class="picker">
+      <label class="pick" for="osInput">輸入你的 macOS 版本號</label>
+      <input type="text" id="osInput" inputmode="decimal" placeholder="例如 15.4 或 26.1">
+      <button class="tbcopy" type="button" id="osCheck" style="margin-top:12px">查詢對應安裝檔</button>
+    </div>
+    <div class="result" id="result" hidden></div>
+    <div class="note"><b>按下下載之後不要等。</b>這個檔案很大,下載期間我們先去 STEP 05 訂閱 Claude,等一下回來裝它。</div>
+  </div>
+</section>
+
+<section class="step">
+  <div class="wrap">
+    <span class="pill">STEP 05</span>
+    <h2>訂閱 Claude Pro</h2>
+    <p class="lede">跟著簡報上的步驟操作。沒有 Pro,後面串接不起來。</p>
+    <ul class="tasks">
+      <li><b>登入</b>前往 <a href="https://claude.ai">claude.ai</a> 登入或註冊帳號。</li>
+      <li><b>訂閱</b>依簡報畫面完成付款。</li>
+      <li><b>確認</b>回到 claude.ai,左下角要看到 <span class="inl">Pro</span> 字樣。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="step">
+  <div class="wrap">
+    <span class="pill">STEP 06</span>
+    <h2 id="customTitle"></h2>
+    <p class="lede" id="customLede"></p>
+    <div class="textblock">
+      <div class="tbbar">
+        <span class="tblabel">要貼給 Claude 的文字</span>
+        <button class="tbcopy" type="button" id="customCopy">複製全文</button>
+      </div>
+      <pre id="customText"></pre>
+    </div>
+  </div>
+</section>
+
+<section class="step">
+  <div class="wrap">
+    <span class="pill">STEP 07</span>
+    <h2>安裝 Git 並驗證</h2>
+    <p class="lede">弄到這裡,Git 應該也下載完了。STEP 03 已經有版本號的人跳過安裝,直接跑下面的驗證。</p>
+    <ul class="tasks">
+      <li><b>確認下載完成</b>看瀏覽器右上角的下載清單,<kbd>.dmg</kbd> 跑完才往下做。<small>還沒跑完的人舉手說一聲,不用急。</small></li>
+      <li><b>安裝</b>雙擊下載好的 <kbd>.dmg</kbd> 檔,依畫面指示完成。<small>過程中需要輸入你的 Mac 登入密碼。</small></li>
+      <li><b>驗證</b>回到 VS Code 終端機,貼上下面這行執行。<small>有跑出版本號就是成功。</small></li>
+    </ul>
+    <div class="term">
+      <div class="tbar">
+        <span class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></span>
+        <span class="tname">終端機</span>
+      </div>
+      <div class="row">
+        <code>git --version</code>
+        <button class="copy" type="button" data-copy="git --version">複製</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="pause">
+  <section class="step">
+    <div class="wrap">
+      <span class="pill wait">STEP 08</span>
+      <h2>案例分享</h2>
+      <p class="lede">環境都好了,把電腦放著,這段一起聽就好。</p>
+      <p class="pausebox"><span class="spin" aria-hidden="true"></span>聽完接著把 Claude 串進 VS Code</p>
+    </div>
+  </section>
+</div>
+
+<section class="step">
+  <div class="wrap">
+    <span class="pill">STEP 09</span>
+    <h2>安裝 VS Code 插件,串接 Claude</h2>
+    <p class="lede">在 VS Code 按 <kbd>Cmd + Shift + X</kbd> 打開擴充功能側欄。</p>
+    <ul class="tasks">
+      <li><b>中文(繁體)語言套件</b>搜尋 <kbd>Chinese</kbd>,選作者是 <span class="inl">Microsoft</span>、寫「中文(繁體)」那個。<small>介面中文化,建議裝。</small></li>
+      <li><b>Claude Code</b>搜尋 <kbd>claude code</kbd>,選作者是 <span class="inl">Anthropic</span> 那個。<small>這個一定要裝。裝完重新啟動 VS Code。</small></li>
+      <li><b>登入 Claude</b>重啟後依畫面指示登入,用剛才訂閱 Pro 的那個帳號。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="step">
+  <div class="wrap">
+    <span class="pill">STEP 10</span>
+    <h2>串接 Email,讓 Claude 幫你管信箱</h2>
+    <p class="lede">接下來的指令會讓 Claude 自己完成安裝,你只要複製、貼上、按允許。</p>
+    <ul class="tasks">
+      <li><b>打開課程資料夾</b>VS Code 選單 File → Open Folder,選桌面的 <span class="inl">FLUX Vault</span> 資料夾。<small>跳出「是否信任作者」時,點「是,我信任作者」。</small></li>
+    </ul>
+    <ul class="tasks" style="margin-top:26px">
+      <li><b>貼第一段</b>在 VS Code 的 Claude 對話框,把下面這段貼進去、按 Enter。</li>
+    </ul>
+    <div class="textblock">
+      <div class="tbbar">
+        <span class="tblabel">貼給 Claude</span>
+        <button class="tbcopy" type="button" data-copy="請讀取 Inbox/SETUP-CLAUDE.md 並依步驟執行">複製全文</button>
+      </div>
+      <pre>請讀取 Inbox/SETUP-CLAUDE.md 並依步驟執行</pre>
+    </div>
+    <ul class="tasks" style="margin-top:26px">
+      <li><b>貼第二段</b>上一段跑完之後,接著貼這段。</li>
+    </ul>
+    <div class="textblock">
+      <div class="tbbar">
+        <span class="tblabel">貼給 Claude</span>
+        <button class="tbcopy" type="button" data-copy="請依 Inbox/setup-claude-skills.md 安裝 Claude skill">複製全文</button>
+      </div>
+      <pre>請依 Inbox/setup-claude-skills.md 安裝 Claude skill</pre>
+    </div>
+    <div class="note" style="margin-top:22px"><b>過程中會跳好幾個視窗,全部按「允許」。</b>包括「允許執行」、鑰匙圈授權(選「永遠允許」+ 輸入 Mac 登入密碼)、「終端機想要控制郵件 / 行事曆」。這些都是正常的,按允許 Claude 才能繼續。</div>
+    <p class="fin">全部做完就準備好了,開始上課 🎉</p>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ==========================================================
+   設定區 —— 只改這一段,下面的程式不用動
+   ========================================================== */
+const CONFIG = {
+
+  course: {
+    unit:    "STUDIO A · 環境建置",
+    title:   "課前環境建置",
+    date:    "2026 / 07 / 29",
+    teacher: "Peggy"
+  },
+
+  /* ---- STEP 01:三個檔案 ----
+     url 換成 Google 雲端的直接下載網址:
+     https://drive.google.com/uc?export=download&id=【FILE_ID】
+  ---------------------------------------- */
+  files: [
+    { title:"VS Code",    kind:"dmg", desc:"程式編輯器,上課主要工作區。",               size:"323.1 MB", url:"https://drive.google.com/uc?export=download&id=18DgdGP_QXrO6ifG-JZPktTHGkvfKjuLo" },
+    { title:"Obsidian",   kind:"dmg", desc:"筆記與知識管理工具。",                       size:"213.3 MB", url:"https://drive.google.com/uc?export=download&id=1WbwPLFfWkJ9TBsBZ1Nfy_2ollJ9wGMHZ" },
+    { title:"FLUX vault", kind:"zip", desc:"課程專用的專案資料夾,下載後解壓縮放到桌面。", size:"294 KB",   url:"https://drive.google.com/uc?export=download&id=1rLmGiGZQ-sKMbmJUeDO9P08IS9r_q21u" }
+  ],
+
+  /* ---- STEP 04:Git 安裝檔版本對應 ----
+     下面是範例,請換成你實際下載的檔案。
+     macOS 版本與 Command Line Tools 版本的對應,
+     請以 Apple 開發者網站上每個檔案標示的系統需求為準。
+  ---------------------------------------- */
+  builds: [
+    { file:"Command_Line_Tools_26.6_Universal.dmg", size:"891.6 MB", url:"https://drive.google.com/uc?export=download&id=1w2Gl6vZcFF9D6v3ucB9juzaKmNbbnUD3", min:[26,2],  max:null,     xver:[26,6] },
+    { file:"Command_Line_Tools_26.5_Universal.dmg", size:"891.6 MB", url:"https://drive.google.com/uc?export=download&id=1pHqj-BkMAzOX4iZ9MltmR6cb1MA3Jl_t", min:[26,2],  max:null,     xver:[26,5] },
+    { file:"Command_Line_Tools_for_Xcode_26.4.dmg", size:"891.2 MB", url:"https://drive.google.com/uc?export=download&id=1coiXkM64Jfa0wld53xLPtI8fkUnKnfYB", min:[26,2],  max:null,     xver:[26,4] },
+    { file:"Command_Line_Tools_for_Xcode_26.3.dmg", size:"838.3 MB", url:"https://drive.google.com/uc?export=download&id=1r3xapifECd667B7bAFimai7mQMQ-MPjK", min:[15,6],  max:null,     xver:[26,3] },
+    { file:"Command_Line_Tools_for_Xcode_26.2.dmg", size:"839.1 MB", url:"https://drive.google.com/uc?export=download&id=1cBQq0IjJ8G2lmZONnvKgJR_9jkvN-dBG", min:[15,6],  max:null,     xver:[26,2] },
+    { file:"Command_Line_Tools_for_Xcode_26.1.dmg", size:"836.0 MB", url:"https://drive.google.com/uc?export=download&id=1x9CfTKdd8YmwFKUbsTWOYSXo33klfhWu", min:[15,6],  max:null,     xver:[26,1] },
+    { file:"Command_Line_Tools_for_Xcode_26.dmg",   size:"584.8 MB", url:"https://drive.google.com/uc?export=download&id=1Np15JK3BhResmc_s5i20R1bQNN3pMqf8", min:[15,6],  max:null,     xver:[26,0] },
+    { file:"Command_Line_Tools_for_Xcode_16.4.dmg", size:"653.0 MB", url:"https://drive.google.com/uc?export=download&id=1s2zx8IrscfIjeHb0D_tpkNmNuRA-oXxv", min:[15,3],  max:[26,1],   xver:[16,4] },
+    { file:"Command_Line_Tools_for_Xcode_16.3.dmg", size:"841.5 MB", url:"https://drive.google.com/uc?export=download&id=1R0pxnuax7kQV7RhjyMi7OLSKIugMyLCh", min:[15,2],  max:null,     xver:[16,3] },
+    { file:"Command_Line_Tools_for_Xcode_16.2.dmg", size:"734.7 MB", url:"https://drive.google.com/uc?export=download&id=1Z0p3dUbUvHuy5OrMLSdXLfpWjIhN4uAW", min:[14,5],  max:null,     xver:[16,2] },
+    { file:"Command_Line_Tools_for_Xcode_16.1.dmg", size:"731.4 MB", url:"https://drive.google.com/uc?export=download&id=1sDNQXeV8wV2rIGiFLNjYLvKwWlsT8S3o", min:[14,5],  max:null,     xver:[16,1] },
+    { file:"Command_Line_Tools_for_Xcode_16.dmg",   size:"733.9 MB", url:"https://drive.google.com/uc?export=download&id=1I5VmJ6JG25pQNXEDCVh5ZVuA667Y9mu6", min:[14,5],  max:null,     xver:[16,0] },
+    { file:"Command_Line_Tools_for_Xcode_15.3.dmg", size:"691.5 MB", url:"https://drive.google.com/uc?export=download&id=1WaMEDTs1uEuppvKA8V2cu3LjCL2sP8cP", min:[14,0],  max:null,     xver:[15,3] },
+    { file:"Command_Line_Tools_for_Xcode_15.dmg",   size:"705.6 MB", url:"https://drive.google.com/uc?export=download&id=16ZsLpAFUkYRItQbbP9VfZQxT-zek5XFh", min:[13,5],  max:null,     xver:[15,0] }
+  ],
+  buildsFallback: "先舉手請教學部確認,不要自己亂裝。裝錯版本會失敗,而且要清乾淨才能重來。",
+
+  /* ---- STEP 06:要讓學員複製的自定義文字 ---- */
+  custom: {
+    title: "貼上自定義文字",
+    lede:  "把「Peggy」換成你自己的名字,再複製整段貼到 Claude 對話框。",
+    text:  "我是 Peggy。\n- 繁體中文溝通,台灣用語"
+  }
+};
+
+/* ==========================================================
+   以下不用改
+   ========================================================== */
+(function(){
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+
+  const c = CONFIG.course;
+  document.title = 'STUDIO A ' + c.title;
+  $('#brandline').textContent = c.unit;
+  $('#courseTitle').textContent = c.title;
+  $('#courseMeta').innerHTML = esc(c.date);
+
+  $('#fileGrid').innerHTML = CONFIG.files.map(f =>
+    '<div class="file">' +
+      '<div class="ftitle">' + esc(f.title) + '</div>' +
+      '<div class="fkind">' + esc(f.kind) + '</div>' +
+      '<div class="fdesc">' + esc(f.desc) + '</div>' +
+      '<div class="fsize">' + esc(f.size) + '</div>' +
+      '<a class="fbtn" href="' + esc(f.url) + '">下載 ↓</a>' +
+    '</div>'
+  ).join('');
+
+  const totalMB = CONFIG.files.reduce((sum, f) => {
+    const m = String(f.size).match(/([\d.]+)\s*(MB|KB|GB)/i);
+    if (!m) return sum;
+    const n = parseFloat(m[1]), u = m[2].toUpperCase();
+    return sum + (u === 'GB' ? n * 1024 : u === 'KB' ? n / 1024 : n);
+  }, 0);
+  $('#totalNote').innerHTML = '<b>三個加起來約 ' + Math.round(totalMB) + ' MB。</b>下載期間可以先看簡報,不用一直盯著進度條。VS Code 和 Obsidian 檔案較大,如果跳出「Google 雲端硬碟已對這個檔案進行病毒掃描,但無法確認安全性」的頁面,直接點選「仍要下載」就可以繼續。';
+
+  const osInput = $('#osInput'), osCheck = $('#osCheck');
+  const box = $('#result');
+
+  function cmpVer(a, b) {
+    return a[0] !== b[0] ? a[0] - b[0] : a[1] - b[1];
+  }
+
+  function findBuild(raw) {
+    const m = String(raw).trim().match(/(\d+)(?:\.(\d+))?/);
+    if (!m) return null;
+    const ver = [parseInt(m[1], 10), m[2] ? parseInt(m[2], 10) : 0];
+    const fits = CONFIG.builds.filter(b =>
+      cmpVer(ver, b.min) >= 0 && (!b.max || cmpVer(ver, b.max) <= 0)
+    );
+    if (!fits.length) return null;
+    const exact = fits.find(b => cmpVer(b.xver, ver) === 0);
+    if (exact) return exact;
+    fits.sort((a, b) => cmpVer(b.min, a.min) || cmpVer(b.xver, a.xver));
+    return fits[0];
+  }
+
+  function runCheck() {
+    const b = findBuild(osInput.value);
+    box.innerHTML = !b
+      ? '<div class="nomatch"><strong>先不要下載。</strong><br>' + esc(CONFIG.buildsFallback) + '</div>'
+      : '<div class="dcard"><div class="fname">' + esc(b.file) + '</div>' +
+        '<div class="fsz">' + esc(b.size) + '</div>' +
+        '<a class="btn" href="' + esc(b.url) + '">下載 Git 安裝檔 ↓</a></div>';
+    box.hidden = false;
+  }
+
+  osCheck.addEventListener('click', runCheck);
+  osInput.addEventListener('keydown', e => { if (e.key === 'Enter') runCheck(); });
+
+  const has = $('#hasGit'), no = $('#noGit');
+  const vOk = $('#vOk'), vNo = $('#vNo'), gitStep = $('#gitStep');
+  has.addEventListener('click', () => {
+    has.setAttribute('aria-pressed','true'); no.setAttribute('aria-pressed','false');
+    vOk.hidden = false; vNo.hidden = true; gitStep.hidden = true;
+  });
+  no.addEventListener('click', () => {
+    no.setAttribute('aria-pressed','true'); has.setAttribute('aria-pressed','false');
+    vNo.hidden = false; vOk.hidden = true; gitStep.hidden = false;
+    gitStep.scrollIntoView({block:'start'});
+  });
+
+  $('#customTitle').textContent = CONFIG.custom.title;
+  $('#customLede').textContent  = CONFIG.custom.lede;
+  $('#customText').textContent  = CONFIG.custom.text;
+
+  async function doCopy(text, btn){
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e2) {}
+      document.body.removeChild(ta);
+    }
+    const old = btn.textContent;
+    btn.textContent = '已複製 ✓';
+    btn.classList.add('done');
+    setTimeout(() => { btn.textContent = old; btn.classList.remove('done'); }, 1800);
+  }
+  document.querySelectorAll('.copy').forEach(b =>
+    b.addEventListener('click', () => doCopy(b.dataset.copy, b))
+  );
+  document.querySelectorAll('.tbcopy[data-copy]').forEach(b =>
+    b.addEventListener('click', () => doCopy(b.dataset.copy, b))
+  );
+  $('#customCopy').addEventListener('click', () => doCopy(CONFIG.custom.text, $('#customCopy')));
+})();
+</script>
+
+</body>
+</html>
