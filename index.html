@@ -38,6 +38,10 @@ body{font-family:var(--sans);background:var(--bg);color:var(--txt);line-height:1
 .wrap{max-width:800px;margin:0 auto;padding:0 22px}
 a{color:var(--blue)}
 
+/* ---------- OS 切換:整頁靠這兩行做顯示/隱藏 ---------- */
+body[data-os="mac"] .win{display:none!important}
+body[data-os="win"] .mac{display:none!important}
+
 /* ---------- hero ---------- */
 .hero{padding:64px 0 44px}
 .brandline{
@@ -55,6 +59,25 @@ h1{
   background:var(--amber-soft);font-size:15px;
 }
 .warnline b{color:var(--amber);font-weight:700}
+.warnline + .warnline{margin-top:12px}
+
+/* ---------- OS 切換鈕 ---------- */
+.ospick{margin-top:30px}
+.oslabel{font-size:13px;letter-spacing:.14em;font-weight:700;color:var(--pill-tx);margin-bottom:10px}
+.osbar{
+  display:inline-flex;gap:5px;padding:5px;
+  border-radius:999px;background:var(--bg2);border:1px solid var(--line);
+}
+.osbtn{
+  font-family:var(--sans);font-size:15.5px;font-weight:900;color:var(--dim);
+  background:transparent;border:none;padding:11px 30px;border-radius:999px;
+  cursor:pointer;transition:all .15s;
+}
+.osbtn:hover{color:var(--ink)}
+.osbtn[aria-pressed="true"]{background:var(--ink);color:#fff}
+.osbtn[aria-pressed="true"]:hover{color:#fff}
+.osbtn:focus-visible{outline:3px solid var(--pill-bg);outline-offset:2px}
+.oshint{margin-top:10px;font-size:13.5px;color:var(--dim)}
 
 /* ---------- steps ---------- */
 .step{padding:50px 0}
@@ -107,8 +130,10 @@ kbd{
 
 .note{margin-top:20px;padding:15px 20px;border-radius:14px;background:var(--bg2);font-size:14.5px;color:var(--txt)}
 .note b{color:var(--ink);font-weight:700}
+.note.warn{background:var(--amber-soft)}
+.note.warn b{color:var(--amber)}
 
-/* ---------- terminal command block(嵌在亮色頁面裡的深色小終端機)---------- */
+/* ---------- terminal command block ---------- */
 .term{
   margin-top:16px;border-radius:14px;overflow:hidden;
   background:var(--term);
@@ -129,6 +154,7 @@ kbd{
   display:flex;align-items:center;gap:10px;
 }
 .term code::before{content:"$";color:#6FCF8E;font-weight:700}
+body[data-os="win"] .term code::before{content:">"}
 .copy{
   flex-shrink:0;font-family:var(--mono);font-size:12.5px;font-weight:500;
   padding:0 18px;border:none;border-left:1px solid var(--term-line);
@@ -137,6 +163,23 @@ kbd{
 .copy:hover{background:rgba(255,255,255,.08);color:#fff}
 .copy:focus-visible{outline:2px solid var(--pill-bg);outline-offset:-2px}
 .copy.done{background:var(--green);color:#fff}
+
+/* ---------- 多行終端機區塊 ---------- */
+.term.block .tbar{justify-content:space-between}
+.tleft{display:flex;align-items:center;gap:12px}
+.tcopy{
+  flex-shrink:0;font-family:var(--mono);font-size:12px;font-weight:500;
+  padding:5px 15px;border-radius:999px;
+  border:1px solid var(--term-line);background:transparent;color:#9AA6BC;
+  cursor:pointer;transition:all .15s;
+}
+.tcopy:hover{background:rgba(255,255,255,.08);color:#fff}
+.tcopy:focus-visible{outline:2px solid var(--pill-bg);outline-offset:2px}
+.tcopy.done{background:var(--green);color:#fff;border-color:var(--green)}
+.term pre{
+  margin:0;font-family:var(--mono);font-size:13px;color:#EAEFF7;
+  padding:16px;overflow-x:auto;line-height:1.8;white-space:pre;
+}
 
 /* ---------- custom text block ---------- */
 .textblock{margin-top:20px;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
@@ -184,16 +227,6 @@ kbd{
 .gitstep[hidden]{display:none}
 .picker{margin-top:24px}
 label.pick{display:block;font-size:13px;letter-spacing:.14em;font-weight:700;color:var(--pill-tx);margin-bottom:10px}
-select{
-  width:100%;font-family:var(--sans);font-size:17px;color:var(--ink);
-  padding:16px 46px 16px 18px;border-radius:14px;
-  border:1.5px solid var(--line);background:var(--bg);
-  appearance:none;cursor:pointer;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'><path d='M1 1l6 6 6-6' stroke='%235B7DB1' stroke-width='2' fill='none' stroke-linecap='round'/></svg>");
-  background-repeat:no-repeat;background-position:right 18px center;
-}
-select:hover{border-color:var(--blue)}
-select:focus-visible{outline:3px solid var(--pill-bg);outline-offset:2px}
 #osInput{
   width:100%;font-family:var(--mono);font-size:17px;color:var(--ink);
   padding:16px 18px;border-radius:14px;
@@ -207,6 +240,7 @@ select:focus-visible{outline:3px solid var(--pill-bg);outline-offset:2px}
   border-radius:16px;padding:24px;
   background:linear-gradient(150deg,var(--card-a),var(--card-b));
 }
+.dcard.win{margin-top:22px}
 .fname{font-family:var(--mono);font-size:14.5px;word-break:break-all;line-height:1.6;color:var(--ink);font-weight:500}
 .fsz{margin-top:6px;font-family:var(--mono);font-size:12.5px;color:var(--dim)}
 .btn{
@@ -247,14 +281,25 @@ select:focus-visible{outline:3px solid var(--pill-bg);outline-offset:2px}
 }
 </style>
 </head>
-<body>
+<body data-os="mac">
 
 <header class="hero">
   <div class="wrap">
     <p class="brandline" id="brandline"></p>
     <h1 id="courseTitle"></h1>
     <p class="meta" id="courseMeta"></p>
+
+    <div class="ospick">
+      <p class="oslabel">先選你的電腦</p>
+      <div class="osbar" role="group" aria-label="選擇作業系統">
+        <button class="osbtn" type="button" data-os="mac" aria-pressed="false">🍎 Mac</button>
+        <button class="osbtn" type="button" data-os="win" aria-pressed="false">🪟 Windows</button>
+      </div>
+      <p class="oshint">選錯的話整頁的指令都會不一樣,先確認一下。隨時可以再切回來。</p>
+    </div>
+
     <div class="warnline"><b>照順序做,不要跳步驟。</b>下載中的東西不用盯著看,按下去就往下一步走。</div>
+    <div class="warnline"><b>指令一律用「複製」鈕。</b>不要從 LINE 訊息或截圖轉抄 — 轉抄常把 <kbd>--</kbd> 變成 <kbd>—</kbd>,或帶進看不見的符號,指令就會失敗。</div>
   </div>
 </header>
 
@@ -274,9 +319,13 @@ select:focus-visible{outline:3px solid var(--pill-bg);outline-offset:2px}
   <div class="wrap">
     <span class="pill">STEP 02</span>
     <h2>安裝 VS Code</h2>
-    <ul class="tasks">
+    <ul class="tasks mac">
       <li><b>解開安裝檔</b>雙擊 <kbd>VSCode-darwin-universal-2.dmg</kbd>,把 <span class="inl">Visual Studio Code</span> 拖進「應用程式」資料夾。</li>
       <li><b>打開它</b>從「應用程式」開啟 VS Code,確認可以正常啟動。<small>若跳出「無法確認開發者」:系統設定 → 隱私權與安全性 → 仍要打開。</small></li>
+    </ul>
+    <ul class="tasks win">
+      <li><b>執行安裝檔</b>雙擊 <kbd>VSCodeUserSetup-x64-1.136.0.exe</kbd>,全部用預設值一路按「下一步」到底,最後按「安裝」。<small>「選擇附加工作」那頁的預設勾選不要動,直接下一步。</small></li>
+      <li><b>打開它</b>從開始功能表開啟 VS Code,確認可以正常啟動。<small>若跳出「Windows 已保護您的電腦」(SmartScreen):點「其他資訊」→「仍要執行」。</small></li>
     </ul>
   </div>
 </section>
@@ -284,29 +333,31 @@ select:focus-visible{outline:3px solid var(--pill-bg);outline-offset:2px}
 <section class="step">
   <div class="wrap">
     <span class="pill">STEP 03</span>
-    <h2>檢查你的 Mac 有沒有 Git</h2>
-    <p class="lede">在 VS Code 裡按 <kbd>Cmd + J</kbd> 叫出終端機,貼上這行、按 Enter。長得跟下面這個小黑窗一樣,不用怕它。</p>
+    <h2><span class="mac">檢查你的 Mac 有沒有 Git</span><span class="win">檢查你的電腦有沒有 Git</span></h2>
+    <p class="lede">在 VS Code 裡按 <span class="mac"><kbd>Cmd + J</kbd></span><span class="win"><kbd>Ctrl + `</kbd></span> 叫出終端機,貼上這行、按 Enter。長得跟下面這個小黑窗一樣,不用怕它。</p>
     <div class="term">
       <div class="tbar">
         <span class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></span>
-        <span class="tname">終端機</span>
+        <span class="tname mac">終端機</span>
+        <span class="tname win">PowerShell</span>
       </div>
       <div class="row">
         <code>git --version</code>
         <button class="copy" type="button" data-copy="git --version">複製</button>
       </div>
     </div>
+    <div class="note win"><b>終端機要是 PowerShell。</b>看終端機右上角的下拉選單,如果是 <kbd>cmd</kbd> 請切成 <kbd>PowerShell</kbd> — 後面 STEP 09 的指令只有 PowerShell 跑得動。</div>
     <p class="askline">執行之後,終端機出現什麼?<b>點下面其中一個回答:</b></p>
     <div class="branch">
-      <button class="bbtn" type="button" id="hasGit" aria-pressed="false"><span class="tap">👆 點我</span>有跑出版本號<small>git version 2.39.5</small></button>
-      <button class="bbtn" type="button" id="noGit" aria-pressed="false"><span class="tap">👆 點我</span>沒有 / 跳出對話框<small>command not found ...</small></button>
+      <button class="bbtn" type="button" id="hasGit" aria-pressed="false"><span class="tap">👆 點我</span>有跑出版本號<small class="mac">git version 2.39.5</small><small class="win">git version 2.54.0.windows.1</small></button>
+      <button class="bbtn" type="button" id="noGit" aria-pressed="false"><span class="tap">👆 點我</span><span class="mac">沒有 / 跳出對話框</span><span class="win">沒有 / 跳出紅字</span><small class="mac">command not found ...</small><small class="win">'git' 不是內部或外部命令 ...</small></button>
     </div>
     <div class="verdict ok" id="vOk" hidden><strong>通過!</strong>跳過 STEP 04,直接到 STEP 05 訂閱 Claude。STEP 07 的安裝也不用做,只要跑驗證。</div>
-    <div class="verdict no" id="vNo" hidden><strong>要做 STEP 04。</strong>如果畫面跳出「安裝命令列工具」對話框,先按取消,我們用下載好的檔案裝比較快。</div>
+    <div class="verdict no" id="vNo" hidden><strong>要做 STEP 04。</strong><span class="mac">如果畫面跳出「安裝命令列工具」對話框,先按取消,我們用下載好的檔案裝比較快。</span><span class="win">Windows 沒有內建 Git,這很正常,下載安裝檔就好。</span></div>
   </div>
 </section>
 
-<section class="step gitstep" id="gitStep" hidden>
+<section class="step gitstep mac" id="gitStepMac" hidden>
   <div class="wrap">
     <span class="pill">STEP 04</span>
     <h2>查系統版本,下載 Git 安裝檔</h2>
@@ -329,13 +380,28 @@ select:focus-visible{outline:3px solid var(--pill-bg);outline-offset:2px}
   </div>
 </section>
 
+<section class="step gitstep win" id="gitStepWin" hidden>
+  <div class="wrap">
+    <span class="pill">STEP 04</span>
+    <h2>下載 Git 安裝檔</h2>
+    <p class="lede">Windows 版不用查系統版本,大家都下載同一個 64-bit 安裝檔。</p>
+    <div class="dcard win">
+      <div class="fname" id="gitFile"></div>
+      <div class="fsz" id="gitSize"></div>
+      <a class="btn" id="gitLink" href="#">下載 Git 安裝檔 ↓</a>
+    </div>
+    <div class="note"><b>幾乎所有公司電腦都是 64 位元。</b>真的不確定的話:設定 → 系統 → 系統資訊 → 看「系統類型」那一行。</div>
+    <div class="note"><b>按下下載之後不要等。</b>下載期間我們先去 STEP 05 訂閱 Claude,等一下回來裝它。</div>
+  </div>
+</section>
+
 <section class="step">
   <div class="wrap">
     <span class="pill">STEP 05</span>
     <h2>訂閱 Claude Pro</h2>
     <p class="lede">跟著簡報上的步驟操作。沒有 Pro,後面串接不起來。</p>
     <ul class="tasks">
-      <li><b>登入</b>前往 <a href="https://claude.ai">claude.ai</a> 登入或註冊帳號。</li>
+      <li><b>登入</b>前往 <a href="https://claude.ai">claude.ai</a> 登入或註冊帳號。<small>註冊時選 For personal use。</small></li>
       <li><b>訂閱</b>依簡報畫面完成付款。</li>
       <li><b>確認</b>回到 claude.ai,左下角要看到 <span class="inl">Pro</span> 字樣。</li>
     </ul>
@@ -362,15 +428,22 @@ select:focus-visible{outline:3px solid var(--pill-bg);outline-offset:2px}
     <span class="pill">STEP 07</span>
     <h2>安裝 Git 並驗證</h2>
     <p class="lede">弄到這裡,Git 應該也下載完了。STEP 03 已經有版本號的人跳過安裝,直接跑下面的驗證。</p>
-    <ul class="tasks">
+    <ul class="tasks mac">
       <li><b>確認下載完成</b>看瀏覽器右上角的下載清單,<kbd>.dmg</kbd> 跑完才往下做。<small>還沒跑完的人舉手說一聲,不用急。</small></li>
       <li><b>安裝</b>雙擊下載好的 <kbd>.dmg</kbd> 檔,依畫面指示完成。<small>過程中需要輸入你的 Mac 登入密碼。</small></li>
       <li><b>驗證</b>回到 VS Code 終端機,貼上下面這行執行。<small>有跑出版本號就是成功。</small></li>
     </ul>
+    <ul class="tasks win">
+      <li><b>確認下載完成</b>看瀏覽器右上角的下載清單,<kbd>.exe</kbd> 跑完才往下做。<small>還沒跑完的人舉手說一聲,不用急。</small></li>
+      <li><b>安裝</b>雙擊下載好的 <kbd>Git-2.54.0-64-bit.exe</kbd>,全部用預設值一路按「Next」到底,最後按「Install」。<small>裝完按「Finish」,不用勾「打開 Git Bash」。</small></li>
+      <li><b>完全關掉 VS Code 再重開</b>不是關視窗就好,要整個結束再重新啟動。<small>不重開的話,終端機認不到剛裝好的 Git。</small></li>
+      <li><b>驗證</b>重開後按 <kbd>Ctrl + `</kbd> 叫出終端機,貼上下面這行執行。<small>有跑出版本號就是成功。</small></li>
+    </ul>
     <div class="term">
       <div class="tbar">
         <span class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></span>
-        <span class="tname">終端機</span>
+        <span class="tname mac">終端機</span>
+        <span class="tname win">PowerShell</span>
       </div>
       <div class="row">
         <code>git --version</code>
@@ -395,11 +468,43 @@ select:focus-visible{outline:3px solid var(--pill-bg);outline-offset:2px}
   <div class="wrap">
     <span class="pill">STEP 09</span>
     <h2>安裝 VS Code 插件,串接 Claude</h2>
-    <p class="lede">在 VS Code 按 <kbd>Cmd + Shift + X</kbd> 打開擴充功能側欄。</p>
-    <ul class="tasks">
+    <p class="lede">在 VS Code 按 <span class="mac"><kbd>Cmd + Shift + X</kbd></span><span class="win"><kbd>Ctrl + Shift + X</kbd></span> 打開擴充功能側欄。</p>
+    <ul class="tasks mac">
       <li><b>中文(繁體)語言套件</b>搜尋 <kbd>Chinese</kbd>,選作者是 <span class="inl">Microsoft</span>、寫「中文(繁體)」那個。<small>介面中文化,建議裝。</small></li>
       <li><b>Claude Code</b>搜尋 <kbd>claude code</kbd>,選作者是 <span class="inl">Anthropic</span> 那個。<small>這個一定要裝。裝完重新啟動 VS Code。</small></li>
       <li><b>登入 Claude</b>重啟後依畫面指示登入,用剛才訂閱 Pro 的那個帳號。</li>
+    </ul>
+    <ul class="tasks win">
+      <li><b>中文(繁體)語言套件</b>搜尋 <kbd>Chinese</kbd>,選作者是 <span class="inl">Microsoft</span>、寫「中文(繁體)」那個。<small>介面中文化,建議裝。</small></li>
+      <li><b>Claude Code</b>搜尋 <kbd>claude code</kbd>,選作者是 <span class="inl">Anthropic</span> 那個。<small>這個一定要裝。裝完重新啟動 VS Code。</small></li>
+    </ul>
+    <ul class="tasks win" style="margin-top:26px">
+      <li><b>安裝 Claude Code 本體</b>重開 VS Code 後按 <kbd>Ctrl + `</kbd> 叫出終端機,確認是 <span class="inl">PowerShell</span>,把下面整段一次貼進去、按 Enter。<small>會跑一陣子,最後印出版本號就是好了。</small></li>
+    </ul>
+    <div class="term block win">
+      <div class="tbar">
+        <span class="tleft">
+          <span class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></span>
+          <span class="tname">PowerShell — 整段一起貼</span>
+        </span>
+        <button class="tcopy" type="button" data-copy-from="#psText">複製全文</button>
+      </div>
+      <pre id="psText">irm https://claude.ai/install.ps1 | iex
+
+# 永久寫進使用者 PATH(防重複,不會越加越長)
+$claudePath = "$env:USERPROFILE\.local\bin"
+$currentPath = [Environment]::GetEnvironmentVariable('Path', 'User')
+if ($currentPath -notlike "*$claudePath*") {
+  [Environment]::SetEnvironmentVariable('Path', "$currentPath;$claudePath", 'User')
+}
+
+# 這個終端機先臨時生效,馬上驗證
+$env:Path += ";$env:USERPROFILE\.local\bin"
+claude --version</pre>
+    </div>
+    <div class="note warn win"><b>跳出「'irm' 不是內部或外部命令」= 你開到 cmd 不是 PowerShell。</b>在終端機右上角的下拉選單選 <kbd>PowerShell</kbd>,再貼一次。</div>
+    <ul class="tasks win" style="margin-top:26px">
+      <li><b>登入 Claude</b>在終端機輸入 <kbd>claude</kbd> 按 Enter,依畫面指示登入,用剛才訂閱 Pro 的那個帳號。</li>
     </ul>
   </div>
 </section>
@@ -409,11 +514,20 @@ select:focus-visible{outline:3px solid var(--pill-bg);outline-offset:2px}
     <span class="pill">STEP 10</span>
     <h2>串接 Email,讓 Claude 幫你管信箱</h2>
     <p class="lede">接下來的指令會讓 Claude 自己完成安裝,你只要複製、貼上、按允許。</p>
-    <ul class="tasks">
+    <ul class="tasks mac">
       <li><b>打開課程資料夾</b>VS Code 選單 File → Open Folder,選桌面的 <span class="inl">FLUX Vault</span> 資料夾。<small>跳出「是否信任作者」時,點「是,我信任作者」。</small></li>
     </ul>
-    <ul class="tasks" style="margin-top:26px">
+    <ul class="tasks win">
+      <li><b>解壓縮 vault</b>在下載好的 <kbd>FLUX-standard-pqi-window.zip</kbd> 上按右鍵 → 解壓縮全部,把解出來的資料夾放到桌面。</li>
+      <li><b>打開課程資料夾</b>VS Code 選單 檔案 → 開啟資料夾,選桌面的 <span class="inl">FLUX-standard-pqi-window</span> 資料夾。<small>跳出「是否信任作者」時,點「是,我信任作者」。</small></li>
+      <li><b>看到 <kbd>_claude</kbd>、<kbd>_obsidian</kbd> 不用管</b>底線不是點,是正常的,下一步 Claude 會自己改掉。</li>
+    </ul>
+
+    <ul class="tasks mac" style="margin-top:26px">
       <li><b>貼第一段</b>在 VS Code 的 Claude 對話框,把下面這段貼進去、按 Enter。</li>
+    </ul>
+    <ul class="tasks win" style="margin-top:26px">
+      <li><b>貼這段</b>在 VS Code 的 Claude 對話框,把下面這段貼進去、按 Enter。</li>
     </ul>
     <div class="textblock">
       <div class="tbbar">
@@ -422,17 +536,40 @@ select:focus-visible{outline:3px solid var(--pill-bg);outline-offset:2px}
       </div>
       <pre>請讀取 Inbox/SETUP-CLAUDE.md 並依步驟執行</pre>
     </div>
-    <ul class="tasks" style="margin-top:26px">
+
+    <ul class="tasks mac" style="margin-top:26px">
       <li><b>貼第二段</b>上一段跑完之後,接著貼這段。</li>
     </ul>
-    <div class="textblock">
+    <div class="textblock mac">
       <div class="tbbar">
         <span class="tblabel">貼給 Claude</span>
         <button class="tbcopy" type="button" data-copy="請依 Inbox/setup-claude-skills.md 安裝 Claude skill">複製全文</button>
       </div>
       <pre>請依 Inbox/setup-claude-skills.md 安裝 Claude skill</pre>
     </div>
-    <div class="note" style="margin-top:22px"><b>過程中會跳好幾個視窗,全部按「允許」。</b>包括「允許執行」、鑰匙圈授權(選「永遠允許」+ 輸入 Mac 登入密碼)、「終端機想要控制郵件 / 行事曆」。這些都是正常的,按允許 Claude 才能繼續。</div>
+    <div class="note mac" style="margin-top:22px"><b>過程中會跳好幾個視窗,全部按「允許」。</b>包括「允許執行」、鑰匙圈授權(選「永遠允許」+ 輸入 Mac 登入密碼)、「終端機想要控制郵件 / 行事曆」。這些都是正常的,按允許 Claude 才能繼續。</div>
+
+    <div class="note win" style="margin-top:22px"><b>過程中會跳好幾個「允許執行」,全部按「允許」。</b>Claude 會把 <kbd>_claude</kbd> 改成 <kbd>.claude</kbd>、<kbd>_obsidian</kbd> 改成 <kbd>.obsidian</kbd>,再檢查檔案齊不齊。看到它回報「Vault 結構就緒」就完成了。</div>
+    <ul class="tasks win" style="margin-top:30px">
+      <li><b>信件與行事曆助手已經內建</b>Windows 版不用另外安裝 skill,打開 Outlook 就能直接測。</li>
+    </ul>
+    <div class="textblock win">
+      <div class="tbbar">
+        <span class="tblabel">貼給 Claude — 測信箱</span>
+        <button class="tbcopy" type="button" data-copy="看一下我最近的信">複製全文</button>
+      </div>
+      <pre>看一下我最近的信</pre>
+    </div>
+    <div class="textblock win">
+      <div class="tbbar">
+        <span class="tblabel">貼給 Claude — 測行事曆</span>
+        <button class="tbcopy" type="button" data-copy="看我今天的行程">複製全文</button>
+      </div>
+      <pre>看我今天的行程</pre>
+    </div>
+    <div class="note warn win" style="margin-top:22px"><b>要用傳統桌面版 Outlook,而且要開著。</b>不是 New Outlook、也不是網頁版。Outlook 視窗右上角如果看得到「New Outlook」切換開關 = 你用的是傳統版,可以;畫面已經是 New Outlook → 把開關切回傳統版,或先找公司 IT 確認。</div>
+    <div class="note win"><b>第一次跳「有程式正在嘗試存取 Outlook」→ 按允許。</b>信件 Claude 只會幫你存草稿,寄出永遠是你自己按;行事曆只會幫你把會議視窗打開,儲存或送邀請也是你自己按。</div>
+
     <p class="fin">全部做完就準備好了,開始上課 🎉</p>
   </div>
 </section>
@@ -452,18 +589,39 @@ const CONFIG = {
     teacher: "Peggy"
   },
 
-  /* ---- STEP 01:三個檔案 ----
+  /* ---- STEP 01:三個檔案(Mac / Windows 各一組) ----
      url 換成 Google 雲端的直接下載網址:
      https://drive.google.com/uc?export=download&id=【FILE_ID】
   ---------------------------------------- */
-  files: [
-    { title:"VS Code",    kind:"dmg", desc:"程式編輯器,上課主要工作區。",               size:"323.1 MB", url:"https://drive.google.com/uc?export=download&id=18DgdGP_QXrO6ifG-JZPktTHGkvfKjuLo" },
-    { title:"Obsidian",   kind:"dmg", desc:"筆記與知識管理工具。",                       size:"213.3 MB", url:"https://drive.google.com/uc?export=download&id=1WbwPLFfWkJ9TBsBZ1Nfy_2ollJ9wGMHZ" },
-    { title:"FLUX vault", kind:"zip", desc:"課程專用的專案資料夾,下載後解壓縮放到桌面。", size:"294 KB",   url:"https://drive.google.com/uc?export=download&id=1rLmGiGZQ-sKMbmJUeDO9P08IS9r_q21u" }
-  ],
+  files: {
+    mac: [
+      { title:"VS Code",    kind:"dmg", desc:"程式編輯器,上課主要工作區。",               size:"323.1 MB", url:"https://drive.google.com/uc?export=download&id=18DgdGP_QXrO6ifG-JZPktTHGkvfKjuLo" },
+      { title:"Obsidian",   kind:"dmg", desc:"筆記與知識管理工具。",                       size:"213.3 MB", url:"https://drive.google.com/uc?export=download&id=1WbwPLFfWkJ9TBsBZ1Nfy_2ollJ9wGMHZ" },
+      { title:"FLUX vault", kind:"zip", desc:"課程專用的專案資料夾,下載後解壓縮放到桌面。", size:"294 KB",   url:"https://drive.google.com/uc?export=download&id=1rLmGiGZQ-sKMbmJUeDO9P08IS9r_q21u" }
+    ],
+    win: [
+      { title:"VS Code",    kind:"exe", desc:"程式編輯器,上課主要工作區。",               size:"230 MB", url:"https://drive.google.com/uc?export=download&id=1SPwNtHobIfS2kUtnvXFLZIKgORiLPPls" },
+      { title:"Obsidian",   kind:"exe", desc:"筆記與知識管理工具。",                       size:"316 MB", url:"https://drive.google.com/uc?export=download&id=1lcCmW0PO5wM9tpqtiDS86ePhL01FmrkX" },
+      { title:"FLUX vault", kind:"zip", desc:"課程專用的專案資料夾,下載後解壓縮放到桌面。", size:"242 KB", url:"https://drive.google.com/uc?export=download&id=1bErPkwmjCEC250MH4K1MpeCt4JMO-v8o" }
+    ]
+  },
 
-  /* ---- STEP 04:Git 安裝檔版本對應 ----
-     下面是範例,請換成你實際下載的檔案。
+  /* ---- STEP 01 下方那段提醒(各系統不同) ---- */
+  totalTail: {
+    mac: '下載期間可以先看簡報,不用一直盯著進度條。VS Code 和 Obsidian 檔案較大,如果跳出「Google 雲端硬碟已對這個檔案進行病毒掃描,但無法確認安全性」的頁面,直接點選「仍要下載」就可以繼續。',
+    win: '下載期間可以先看簡報,不用一直盯著進度條。跳出「Google 雲端硬碟已對這個檔案進行病毒掃描,但無法確認安全性」的頁面,直接點「仍要下載」;瀏覽器如果把 <kbd>.exe</kbd> 擋下來(Edge 顯示「未經常下載」、Chrome 顯示「可能有危害」),點旁邊的「⋯」選「保留」就可以繼續。'
+  },
+
+  /* ---- STEP 04(Windows):Git for Windows 安裝檔 ----
+     換版本時改這三個欄位就好。
+  ---------------------------------------- */
+  gitWin: {
+    file: "Git-2.54.0-64-bit.exe",
+    size: "62 MB",
+    url:  "https://drive.google.com/uc?export=download&id=1fgnwEuvVWjAhcmGAYeHPXj3Vq9IKE0Zz"
+  },
+
+  /* ---- STEP 04(Mac):Git 安裝檔版本對應 ----
      macOS 版本與 Command Line Tools 版本的對應,
      請以 Apple 開發者網站上每個檔案標示的系統需求為準。
   ---------------------------------------- */
@@ -506,24 +664,36 @@ const CONFIG = {
   $('#courseTitle').textContent = c.title;
   $('#courseMeta').innerHTML = esc(c.date);
 
-  $('#fileGrid').innerHTML = CONFIG.files.map(f =>
-    '<div class="file">' +
-      '<div class="ftitle">' + esc(f.title) + '</div>' +
-      '<div class="fkind">' + esc(f.kind) + '</div>' +
-      '<div class="fdesc">' + esc(f.desc) + '</div>' +
-      '<div class="fsize">' + esc(f.size) + '</div>' +
-      '<a class="fbtn" href="' + esc(f.url) + '">下載 ↓</a>' +
-    '</div>'
-  ).join('');
+  /* ---------- STEP 01 檔案卡 ---------- */
+  function renderFiles(os){
+    const list = CONFIG.files[os] || [];
+    $('#fileGrid').innerHTML = list.map(f =>
+      '<div class="file">' +
+        '<div class="ftitle">' + esc(f.title) + '</div>' +
+        '<div class="fkind">' + esc(f.kind) + '</div>' +
+        '<div class="fdesc">' + esc(f.desc) + '</div>' +
+        '<div class="fsize">' + esc(f.size) + '</div>' +
+        '<a class="fbtn" href="' + esc(f.url) + '">下載 ↓</a>' +
+      '</div>'
+    ).join('');
 
-  const totalMB = CONFIG.files.reduce((sum, f) => {
-    const m = String(f.size).match(/([\d.]+)\s*(MB|KB|GB)/i);
-    if (!m) return sum;
-    const n = parseFloat(m[1]), u = m[2].toUpperCase();
-    return sum + (u === 'GB' ? n * 1024 : u === 'KB' ? n / 1024 : n);
-  }, 0);
-  $('#totalNote').innerHTML = '<b>三個加起來約 ' + Math.round(totalMB) + ' MB。</b>下載期間可以先看簡報,不用一直盯著進度條。VS Code 和 Obsidian 檔案較大,如果跳出「Google 雲端硬碟已對這個檔案進行病毒掃描,但無法確認安全性」的頁面,直接點選「仍要下載」就可以繼續。';
+    const totalMB = list.reduce((sum, f) => {
+      const m = String(f.size).match(/([\d.]+)\s*(MB|KB|GB)/i);
+      if (!m) return sum;
+      const n = parseFloat(m[1]), u = m[2].toUpperCase();
+      return sum + (u === 'GB' ? n * 1024 : u === 'KB' ? n / 1024 : n);
+    }, 0);
+    $('#totalNote').innerHTML =
+      '<b>三個加起來約 ' + Math.round(totalMB) + ' MB。</b>' + CONFIG.totalTail[os];
+  }
 
+  /* ---------- STEP 04(Windows)Git 卡 ---------- */
+  const g = CONFIG.gitWin;
+  $('#gitFile').textContent = g.file;
+  $('#gitSize').textContent = g.size;
+  $('#gitLink').setAttribute('href', g.url);
+
+  /* ---------- STEP 04(Mac)版本對應 ---------- */
   const osInput = $('#osInput'), osCheck = $('#osCheck');
   const box = $('#result');
 
@@ -558,22 +728,65 @@ const CONFIG = {
   osCheck.addEventListener('click', runCheck);
   osInput.addEventListener('keydown', e => { if (e.key === 'Enter') runCheck(); });
 
+  /* ---------- STEP 03 分支 ---------- */
   const has = $('#hasGit'), no = $('#noGit');
-  const vOk = $('#vOk'), vNo = $('#vNo'), gitStep = $('#gitStep');
+  const vOk = $('#vOk'), vNo = $('#vNo');
+  const stepMac = $('#gitStepMac'), stepWin = $('#gitStepWin');
+
+  function resetGit(){
+    has.setAttribute('aria-pressed','false');
+    no.setAttribute('aria-pressed','false');
+    vOk.hidden = true; vNo.hidden = true;
+    stepMac.hidden = true; stepWin.hidden = true;
+    box.hidden = true;
+  }
   has.addEventListener('click', () => {
     has.setAttribute('aria-pressed','true'); no.setAttribute('aria-pressed','false');
-    vOk.hidden = false; vNo.hidden = true; gitStep.hidden = true;
+    vOk.hidden = false; vNo.hidden = true;
+    stepMac.hidden = true; stepWin.hidden = true;
   });
   no.addEventListener('click', () => {
     no.setAttribute('aria-pressed','true'); has.setAttribute('aria-pressed','false');
-    vNo.hidden = false; vOk.hidden = true; gitStep.hidden = false;
-    gitStep.scrollIntoView({block:'start'});
+    vNo.hidden = false; vOk.hidden = true;
+    const target = document.body.dataset.os === 'win' ? stepWin : stepMac;
+    const other  = document.body.dataset.os === 'win' ? stepMac : stepWin;
+    other.hidden = true;
+    target.hidden = false;
+    target.scrollIntoView({block:'start'});
   });
 
+  /* ---------- OS 切換 ---------- */
+  const OS_KEY = 'sa-setup-os';
+  const osBtns = document.querySelectorAll('.osbtn');
+
+  function setOS(os, remember){
+    if (os !== 'mac' && os !== 'win') os = 'mac';
+    document.body.dataset.os = os;
+    osBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.os === os)));
+    renderFiles(os);
+    resetGit();
+    if (remember) { try { localStorage.setItem(OS_KEY, os); } catch (e) {} }
+  }
+
+  osBtns.forEach(b => b.addEventListener('click', () => {
+    setOS(b.dataset.os, true);
+    document.querySelector('.ospick').scrollIntoView({block:'center'});
+  }));
+
+  let stored = null;
+  try { stored = localStorage.getItem(OS_KEY); } catch (e) {}
+  const qs = new URLSearchParams(location.search).get('os');
+  const hash = location.hash.replace('#','');
+  const forced = [qs, hash].find(v => v === 'mac' || v === 'win');
+  const auto = /Win/i.test(navigator.platform || '') || /Windows/i.test(navigator.userAgent || '') ? 'win' : 'mac';
+  setOS(forced || stored || auto, false);
+
+  /* ---------- STEP 06 ---------- */
   $('#customTitle').textContent = CONFIG.custom.title;
   $('#customLede').textContent  = CONFIG.custom.lede;
   $('#customText').textContent  = CONFIG.custom.text;
 
+  /* ---------- 複製鈕 ---------- */
   async function doCopy(text, btn){
     try {
       await navigator.clipboard.writeText(text);
@@ -594,6 +807,9 @@ const CONFIG = {
   );
   document.querySelectorAll('.tbcopy[data-copy]').forEach(b =>
     b.addEventListener('click', () => doCopy(b.dataset.copy, b))
+  );
+  document.querySelectorAll('[data-copy-from]').forEach(b =>
+    b.addEventListener('click', () => doCopy(document.querySelector(b.dataset.copyFrom).textContent, b))
   );
   $('#customCopy').addEventListener('click', () => doCopy(CONFIG.custom.text, $('#customCopy')));
 })();
